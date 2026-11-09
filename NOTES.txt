@@ -1,0 +1,8 @@
+2026-11-09 refresh. Pulled every X05-discovered object from sbx.dirac.dev's Object Browser (its Dash callback,
+paged at 15k rows because it caps at 20k) and repacked into the same 13-byte/object blob: 35,680 objects (was
+34,540; the one orbitless comet, P/2025 OZ695, is dropped). Mean motion is derived from a rather than read from
+the CSV, since some rows lack n. Discovery day is the nearest MJD (not floor), which reproduces the old pack and
+keeps each Chilean night on one date. Objects are now sorted by designation, and the designations ride in a second
+gzip blob (NAMES_B64, same order) so the hover tooltip shows the object's name instead of its orbit class. None of
+the X05 discoveries are numbered yet, so the name is the provisional designation. Rerun with
+`python3 update_data.py ../gerenjie.github.io` to refresh both this page and the personal site's hero.
